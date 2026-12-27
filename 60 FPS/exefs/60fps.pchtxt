@@ -1,0 +1,19 @@
+@nsobid-84E182F72EE1DA4F477804BD05B54C15
+@flag print_values
+@flag offset_shift 0x100
+
+// FINAL FANTASY RESONANCE v1.0.1 (0100606026F12000) - Clean 60 FPS Patch
+// Forces rhi.SyncInterval=1 and rhi.SyncSlackMS=10.0 across NVN Present + RHI Frame Pacer + GetFramePace()
+@enabled
+// RHIGetSyncInterval() -> return 1 (sets NVN present interval=1 while respecting r.VSync)
+0149EAC0 20008052C0035FD6
+// RHI VBlank frame pacer: SyncInterval = 1 (16.67ms period instead of 33.33ms)
+0149E7BC 36008052
+// RHI SyncSlack thread (render branch): SyncInterval = 1
+0149F37C 38008052
+// RHI SyncSlack thread (any-thread branch): SyncInterval = 1
+0149F3AC 38008052
+// RHI SyncSlack thread: SyncSlackMS = 10.0ms (UE5 60 FPS default vs Switch 20.0ms)
+0149F3D0 0090241E
+// FSwitchPlatformRHIFramePacer::GetFramePace() -> return 60
+00520FC0 800780521F2003D5

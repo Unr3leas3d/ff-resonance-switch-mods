@@ -1,0 +1,16 @@
+@nsobid-84E182F72EE1DA4F477804BD05B54C15
+@flag offset_shift 0x100
+
+// FINAL FANTASY RESONANCE v1.0.1 (0100606026F12000) - Native Resolution
+// Locks 3D rendering to 100% of output instead of dynamic 60-80% x 90%.
+// Renames three CVars (one letter each) so the Switch device-profile values no
+// longer match them, and the engine defaults apply instead.
+@enabled
+// "r.DynamicRes.MaxScreenPercentage" -> "r.XynamicRes..." : 80 -> engine default 100
+060FB72A 5800
+// "r.DynamicRes.MinScreenPercentage" -> "r.XynamicRes..." : 60 -> engine default (below)
+060FB998 5800
+// MinScreenPercentage engine default: 50.0 -> 100.0
+02B6219C 0959A852
+// "r.SecondaryScreenPercentage.GameViewport" -> "r.XecondaryScreen..." : 90 -> auto (100)
+05F0FD74 5800
